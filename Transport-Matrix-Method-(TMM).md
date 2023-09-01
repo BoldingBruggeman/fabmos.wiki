@@ -65,5 +65,5 @@ sim.finish()
 ```
 
 ```Bash
-mpiexec -np 10 python tmm_tracer.py /data/kb/OceanICU/MITgcm_2.8deg/ --matrix 5
+mpiexec -np 10 python <FABMOS_DIR>/examples/tmm_MITgcm_2.8deg_tracer.py
 ```
