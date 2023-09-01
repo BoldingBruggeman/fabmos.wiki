@@ -2,6 +2,10 @@
 
 ref to Samar
 
+[Samar (2005)](https://www.sciencedirect.com/science/article/abs/pii/S1463500304000307?via%3Dihub) and [Samar (2007)](https://agupubs.onlinelibrary.wiley.com/doi/full/10.1029/2007GB002923)
+
+[TMM configurations](http://kelvin.earth.ox.ac.uk/spk/Research/TMM/TransportMatrixConfigs/)
+
 ### Installing
 
 
