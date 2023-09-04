@@ -1,3 +1,6 @@
+**WARNING: this page describes a pre-release (beta) version of TMM. Functionality, names of executables and APIs, and the arguments they take can all still change before the final public release. Furthermore, the Wiki content is still only in a rough form**
+
+
 ### Introduction
 
 The Transport Matrix Method was developed by Samar Khatiwala and co-authors see [Khatiwala et. al (2005)](https://www.sciencedirect.com/science/article/abs/pii/S1463500304000307?via%3Dihub) and [Khatiwala (2007)](https://agupubs.onlinelibrary.wiley.com/doi/full/10.1029/2007GB002923). The objective of the method was to reduce the time consuming advection/diffusion step inherent in coupled GCM's with bio-geochemistry, to allow for longer simulation times (e.g. to reach equilibrium state) and/or parameter estimations by running many simulations without requiring excessive computational resources.
