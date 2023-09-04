@@ -22,6 +22,12 @@ The present implementation shall not be seen as a competitor to the original imp
 
 ### Using TMM for Python
 
+The configuration of a setup is as mentioned above done in a single python script.
+
+Below an example fully configured run script is split up in its logical parts.
+
+The first part is the initialization of the Python run-script - i.e. importing necessary Python modules both standard and TMM specific, setting a setup configuration folder and the associated calendar and the FABM configuration (will in most cases be ```fabm.yaml```).
+
 ```Python
 import cftime
 import os
@@ -43,6 +49,8 @@ FABM_CONFIG = dict(
 ```
 
 
+The second part initializes the TMM components. Only three modules are needed - the ```domain``` as specified in ```grid.mat```, the ```Simulator``` and the output-manager.
+
 ```Python
 domain = fabmos.transport.tmm.create_domain(os.path.join(root, "grid.mat"))
 
@@ -57,10 +65,7 @@ out = sim.output_manager.add_netcdf_file(
 )
 ```
 
-
-
-After the different components have been initialized TMM is ready for the time integration. This requires setting a start time and
-defining a loop that continues until the stop time.
+The third part is the output specification and the time-integration.
 ```Python
 out.request("temp", "salt", "ice", "wind", *sim.fabm.default_outputs, time_average=True)
 
@@ -70,6 +75,10 @@ while sim.time < cftime.datetime(2001, 1, 1, calendar=calendar):
 sim.finish()
 ```
 
+With this python script in place changing folder to where the download TMM configuration is un-packed e.g. ```cd /data/kb/OceanICU/MITgcm_2.8deg```the following command will run the TMM simulation on 10 processors and create a ```output.nc``` with monthly averaged state variables.
+
 ```Bash
 mpiexec -np 10 python <FABMOS_DIR>/examples/tmm_MITgcm_2.8deg_tracer.py
 ```
+
+
