@@ -66,7 +66,7 @@ pip install .
  with the following notes:
 * ```-n fabmos``` overwrites the name of the environment from the default ```pygetm```
 * use the provided install file to build and install ```pygetm```
-* ```fabmos``` depends on ```hfpy``` 
+* ```fabmos``` depends on ```h5py``` 
 * use pip to install ```fabmos```
 
 To check if the installation is correct the following commands can be executeted - be sure to be in an active ```fabmos```conda environment.
