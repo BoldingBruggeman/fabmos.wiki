@@ -32,7 +32,6 @@ Create a base ```base folder```:
 mkdir source
 cd source
 mkdir repos
-mkdir build
 cd repos
 ```
 The above can be copy and pasted verbatim on Windows, Mac and Linux.
