@@ -21,7 +21,7 @@ The present implementation shall not be seen as a competitor to the original imp
 
 ### Installing
 
-
+The installation is described on the Wiki frontpage.
 
 ### Using TMM for Python
 
