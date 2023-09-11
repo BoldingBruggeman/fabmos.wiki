@@ -81,7 +81,7 @@ sim.finish()
 With this python script in place changing folder to where the download TMM configuration is un-packed e.g. ```cd /data/kb/OceanICU/MITgcm_2.8deg```the following command will run the TMM simulation on 10 processors and create a ```output.nc``` with monthly averaged state variables.
 
 ```Bash
-mpiexec -np 10 python <FABMOS_DIR>/examples/tmm_MITgcm_2.8deg_tracer.py
+mpiexec -np 10 python <FABMOS_DIR>/examples/tmm_tracer.py
 ```
 
 
