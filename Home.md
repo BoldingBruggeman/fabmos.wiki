@@ -21,4 +21,4 @@ If you have these prerequisites, FABM-OS can be installed with
 pip install .
 ```
 
-To setup a FABMOS development environment please [go her](For developers).
+To setup a FABMOS development environment please [go here](wiki/For-developers).
