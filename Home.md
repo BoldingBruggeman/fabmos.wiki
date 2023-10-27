@@ -33,6 +33,7 @@ Unless you want to modify the FABM-OS source code or the underlying biogeochemic
     ```
     conda activate fabmos
     ```
+    If you are using Windows and receive a warning stating that "You seem to have a system wide installation of MSMPI.", we recommend you remove MPI from your conda environment with `conda remove --force -c conda-forge msmpi`.
 
 Now you are ready to run [the examples that are distributed with FABM-OS](https://github.com/BoldingBruggeman/fabmos/tree/main/examples).
 
