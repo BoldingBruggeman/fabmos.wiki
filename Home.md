@@ -32,6 +32,8 @@ Unless you want to modify the FABM-OS source code or the underlying biogeochemic
     conda activate fabmos
     ```
 
+Now you are ready to run [the examples that are distributed with FABM-OS](https://github.com/BoldingBruggeman/fabmos/tree/main/examples).
+
 ### Build from source
 
 You need:
