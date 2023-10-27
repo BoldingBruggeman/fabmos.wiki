@@ -36,16 +36,24 @@ Now you are ready to run [the examples that are distributed with FABM-OS](https:
 
 ### Build from source
 
-You need:
+If you want to modify the source code of the underlying biogeochemical models, or add new ones, you need to build FABM-OS from source:
 
-* [cmake](https://cmake.org/)
-* A Fortran compiler [that is supported by FABM](https://github.com/fabm-model/fabm/wiki/Building-and-installing#supported-compilers)
-* [pygetm](https://github.com/BoldingBruggeman/getm-rewrite#installing)
+1. Ensure you have
+   * [cmake](https://cmake.org/)
+   * A Fortran compiler [that is supported by FABM](https://github.com/fabm-model/fabm/wiki/Building-and-installing#supported-compilers)
+   * [pygetm](https://github.com/BoldingBruggeman/getm-rewrite#installing)
 
-If you have these prerequisites, FABM-OS can be installed with
+2. Obtain the latest stable release of the FABM-OS source code:
+   ```
+   git clone --recursive https://github.com/BoldingBruggeman/fabmos.git
+   ```
+3. Build and install:
+   ```bash
+   pip install .
+   ```
+   If you want to see the progress of the build process in more detail, add `-vv`.
 
-```bash
-pip install .
-```
+The source code for biogeochemical models can be found in `<FABMOSDIR>/extern/fabm/src/models` and `<FABMOSDIR>/extern/fabm/extern`.
+If you make changes there, you will need to repeat step 3 above.
 
 To setup a FABM-OS development environment please [go here](wiki/For-developers).
