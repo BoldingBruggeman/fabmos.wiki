@@ -10,6 +10,8 @@ Currently FABM-OS supports the following transport engines:
 
 ### With conda
 
+Pre-built versions of FABM-OS are available for Windows, Linux and Mac. 
+Unless you want to modify the FABM-OS source code or the underlying biogeochemical models, we recommend using such a pre-built version:
 
 1. Ensure you have Anaconda:
    - Linux/Mac: execute `conda --version` in a terminal
