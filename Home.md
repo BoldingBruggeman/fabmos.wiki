@@ -8,18 +8,18 @@ Currently FABM-OS supports the following transport engines:
 
 ## Installation
 
-### With conda
-
-Pre-built versions of FABM-OS are available for Windows, Linux and Mac. 
-Unless you want to modify the FABM-OS source code or the underlying biogeochemical models, we recommend using such a pre-built version:
-
-1. Ensure you have Anaconda:
+First, ensure you have Anaconda:
    - Linux/Mac: execute `conda --version` in a terminal
    - Windows: look for "Anaconda prompt" in the start menu
 
    If you *do not* have Anaconda, install Miniconda on [Linux](https://conda.io/projects/conda/en/stable/user-guide/install/linux.html), [Windows](https://conda.io/projects/conda/en/stable/user-guide/install/windows.html), or [Mac](https://conda.io/projects/conda/en/stable/user-guide/install/macos.html).
 
-2. Open a terminal (Windows: "Anaconda prompt" in the start menu) and create an isolated environment with fabmos:
+### With conda
+
+Pre-built versions of FABM-OS are available for Windows, Linux and Mac. 
+Unless you want to modify the FABM-OS source code or the underlying biogeochemical models, we recommend using such a pre-built version:
+
+1. Open a terminal (Windows: "Anaconda prompt" in the start menu) and create an isolated environment with fabmos:
     ```
     conda create -n fabmos -c conda-forge -c bolding-bruggeman fabmos
     ```
@@ -27,7 +27,7 @@ Unless you want to modify the FABM-OS source code or the underlying biogeochemic
     Should this fail because of lack of permissions, we recommend you install Miniconda as described under step 1. After
     you have an up-to-date conda, retry the `conda create ...` command.
 
-3. Activate the `fabmos` environment in your terminal whenever you want to use FABM-OS:
+2. Activate the `fabmos` environment in your terminal whenever you want to use FABM-OS:
     ```
     conda activate fabmos
     ```
@@ -38,15 +38,18 @@ Now you are ready to run [the examples that are distributed with FABM-OS](https:
 
 If you want to modify the source code of the underlying biogeochemical models, or add new ones, you need to build FABM-OS from source:
 
-1. Ensure you have
-   * [cmake](https://cmake.org/)
-   * A Fortran compiler [that is supported by FABM](https://github.com/fabm-model/fabm/wiki/Building-and-installing#supported-compilers)
-   * [pygetm](https://github.com/BoldingBruggeman/getm-rewrite#installing)
-
-2. Obtain the latest stable release of the FABM-OS source code:
+1. Obtain the latest stable release of the FABM-OS source code:
    ```
    git clone --recursive https://github.com/BoldingBruggeman/fabmos.git
    ```
+2. Open a terminal (Windows: "Anaconda prompt" in the start menu), move to the directory with the FABM-OS source code, and create an isolated environment for fabmos:
+    ```
+    conda env create -f environment.yml
+    ```
+    If you experience problems, we recommend you first execute `conda update conda` to ensure your conda is up to date.
+    Should this fail because of lack of permissions, we recommend you install Miniconda as described under step 1. After
+    you have an up-to-date conda, retry the `conda create ...` command.
+
 3. Build and install:
    ```bash
    pip install .
