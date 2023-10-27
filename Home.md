@@ -8,12 +8,35 @@ Currently FABM-OS supports the following transport engines:
 
 ## Installation
 
+### With conda
+
+
+1. Ensure you have Anaconda:
+   - Linux/Mac: execute `conda --version` in a terminal
+   - Windows: look for "Anaconda prompt" in the start menu
+
+   If you *do not* have Anaconda, install Miniconda on [Linux](https://conda.io/projects/conda/en/stable/user-guide/install/linux.html), [Windows](https://conda.io/projects/conda/en/stable/user-guide/install/windows.html), or [Mac](https://conda.io/projects/conda/en/stable/user-guide/install/macos.html).
+
+2. Open a terminal (Windows: "Anaconda prompt" in the start menu) and create an isolated environment with fabmos:
+    ```
+    conda create -n fabmos-c conda-forge -c bolding-bruggeman fabmos
+    ```
+    If you experience problems, we recommend you first execute `conda update conda` to ensure your conda is up to date.
+    Should this fail because of lack of permissions, we recommend you install Miniconda as described under step 1. After
+    you have an up-to-date conda, retry the `conda create ...` command.
+
+3. Activate the `fabmos` environment in your terminal whenever you want to use FABM-OS:
+    ```
+    conda activate fabmos
+    ```
+
+### Build from source
+
 You need:
 
 * [cmake](https://cmake.org/)
 * A Fortran compiler [that is supported by FABM](https://github.com/fabm-model/fabm/wiki/Building-and-installing#supported-compilers)
 * [pygetm](https://github.com/BoldingBruggeman/getm-rewrite#installing)
-* pyfabm: this can be installed from the fabmos repository directory with `pip install extern/fabm`
 
 If you have these prerequisites, FABM-OS can be installed with
 
@@ -21,4 +44,4 @@ If you have these prerequisites, FABM-OS can be installed with
 pip install .
 ```
 
-To setup a FABMOS development environment please [go here](wiki/For-developers).
+To setup a FABM-OS development environment please [go here](wiki/For-developers).
