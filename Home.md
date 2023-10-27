@@ -21,7 +21,7 @@ Unless you want to modify the FABM-OS source code or the underlying biogeochemic
 
 2. Open a terminal (Windows: "Anaconda prompt" in the start menu) and create an isolated environment with fabmos:
     ```
-    conda create -n fabmos-c conda-forge -c bolding-bruggeman fabmos
+    conda create -n fabmos -c conda-forge -c bolding-bruggeman fabmos
     ```
     If you experience problems, we recommend you first execute `conda update conda` to ensure your conda is up to date.
     Should this fail because of lack of permissions, we recommend you install Miniconda as described under step 1. After
