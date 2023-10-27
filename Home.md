@@ -26,7 +26,7 @@ Unless you want to modify the FABM-OS source code or the underlying biogeochemic
     conda create -n fabmos -c conda-forge -c bolding-bruggeman fabmos
     ```
     If you experience problems, we recommend you first execute `conda update conda` to ensure your conda is up to date.
-    Should this fail because of lack of permissions, we recommend you install Miniconda as described under step 1. After
+    Should this fail because of lack of permissions, we recommend you [install Miniconda](#installation). After
     you have an up-to-date conda, retry the `conda create ...` command.
 
 2. Activate the `fabmos` environment in your terminal whenever you want to use FABM-OS:
@@ -50,8 +50,8 @@ If you want to modify the source code of the underlying biogeochemical models, o
     conda env create -f environment.yml
     ```
     If you experience problems, we recommend you first execute `conda update conda` to ensure your conda is up to date.
-    Should this fail because of lack of permissions, we recommend you install Miniconda as described under step 1. After
-    you have an up-to-date conda, retry the `conda create ...` command.
+    Should this fail because of lack of permissions, we recommend you [install Miniconda](#installation). After
+    you have an up-to-date conda, retry the `conda env create ...` command.
 
 3. Build and install:
    ```bash
