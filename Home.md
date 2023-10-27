@@ -12,14 +12,16 @@ First, ensure you have Anaconda:
    - Linux/Mac: execute `conda --version` in a terminal
    - Windows: look for "Anaconda prompt" in the start menu
 
-   If you *do not* have Anaconda, install Miniconda on [Linux](https://conda.io/projects/conda/en/stable/user-guide/install/linux.html), [Windows](https://conda.io/projects/conda/en/stable/user-guide/install/windows.html), or [Mac](https://conda.io/projects/conda/en/stable/user-guide/install/macos.html).
+f you *do not* have Anaconda, install Miniconda on [Linux](https://conda.io/projects/conda/en/stable/user-guide/install/linux.html), [Windows](https://conda.io/projects/conda/en/stable/user-guide/install/windows.html), or [Mac](https://conda.io/projects/conda/en/stable/user-guide/install/macos.html).
+
+From hereon, we will be working in a terminal window. On Windows, open a terminal by "Anaconda prompt" in the start menu.
 
 ### With conda
 
 Pre-built versions of FABM-OS are available for Windows, Linux and Mac. 
 Unless you want to modify the FABM-OS source code or the underlying biogeochemical models, we recommend using such a pre-built version:
 
-1. Open a terminal (Windows: "Anaconda prompt" in the start menu) and create an isolated environment with fabmos:
+1. In your terminal, create an isolated environment with fabmos:
     ```
     conda create -n fabmos -c conda-forge -c bolding-bruggeman fabmos
     ```
@@ -38,12 +40,13 @@ Now you are ready to run [the examples that are distributed with FABM-OS](https:
 
 If you want to modify the source code of the underlying biogeochemical models, or add new ones, you need to build FABM-OS from source:
 
-1. Obtain the latest stable release of the FABM-OS source code:
+1. In your terminal, obtain the latest stable release of the FABM-OS source code:
    ```
    git clone --recursive https://github.com/BoldingBruggeman/fabmos.git
    ```
-2. Open a terminal (Windows: "Anaconda prompt" in the start menu), move to the directory with the FABM-OS source code, and create an isolated environment for fabmos:
+2. Move to the directory with the FABM-OS source code and create an isolated environment for fabmos:
     ```
+    cd fabmos
     conda env create -f environment.yml
     ```
     If you experience problems, we recommend you first execute `conda update conda` to ensure your conda is up to date.
