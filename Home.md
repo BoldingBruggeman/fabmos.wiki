@@ -14,7 +14,7 @@ First, ensure you have Anaconda:
 
 f you *do not* have Anaconda, install Miniconda on [Linux](https://conda.io/projects/conda/en/stable/user-guide/install/linux.html), [Windows](https://conda.io/projects/conda/en/stable/user-guide/install/windows.html), or [Mac](https://conda.io/projects/conda/en/stable/user-guide/install/macos.html).
 
-From here on, we will be working in a terminal window. On Windows, open a terminal by "Anaconda prompt" in the start menu.
+From here on, we will be working in a terminal window. On Windows, open a terminal by choosing "Anaconda prompt" in the start menu.
 
 ### With conda
 
