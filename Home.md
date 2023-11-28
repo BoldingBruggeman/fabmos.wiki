@@ -62,6 +62,12 @@ If you want to modify the source code of the underlying biogeochemical models, o
    ```
    If you want to see the progress of the build process in more detail, add `-vv`.
 
+   Before running `pip install`, you can customize the options used to build the underlying FABM library by providing a file named `setup.cfg` in `<FABMOSDIR>`. For instance, to include a new collection of biogeochemical models under institute name "ihamocc", the contents of this file would read:
+   ```
+   [build_ext]
+   cmake_opts=-DFABM_EXTRA_INSTITUTES=ihamocc -DFABM_IHAMOCC_BASE=<IHAMOCC_DIR>
+   ```
+
 The source code for biogeochemical models can be found in `<FABMOSDIR>/extern/fabm/src/models` and `<FABMOSDIR>/extern/fabm/extern`.
 If you make changes there, you will need to repeat step 3 above.
 
