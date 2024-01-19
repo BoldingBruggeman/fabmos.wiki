@@ -6,7 +6,7 @@ Currently FABM-OS supports the following transport engines:
 
 * the [Transport Matrix Method (TMM)](Transport-Matrix-Method-(TMM))
 
-FABM-OS is being developed in the EU Horizons project [NECCTON](https://www.neccton.eu/).
+FABM-OS is being developed in the EU Horizons project [NECCTON](https://www.neccton.eu/). Individual transport engines may be developed by other projects, for instance, TMM is developed in the EU Horizons project [OceanICU](https://ocean-icu.eu/).
 
 ## Installation
 
