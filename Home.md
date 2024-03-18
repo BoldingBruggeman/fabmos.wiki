@@ -72,7 +72,7 @@ If you want to modify the source code of the underlying biogeochemical models, o
    cmake_opts=-DFABM_EXTRA_INSTITUTES=ihamocc -DFABM_IHAMOCC_BASE=<IHAMOCC_DIR>
    ```
    
-   Other options you could add are `debug=1` to build in debug mode and `force=1` to empty the build directory before every build.
+   Other options you could add to `setup.cfg` are `debug=1` to build in debug mode and `force=1` to empty the build directory before every build.
 
 The source code for biogeochemical models can be found in `<FABMOSDIR>/extern/fabm/src/models` and `<FABMOSDIR>/extern/fabm/extern`.
 If you make changes there, you will need to repeat step 3 above.
