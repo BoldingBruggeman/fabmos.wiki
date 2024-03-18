@@ -52,13 +52,14 @@ If you want to modify the source code of the underlying biogeochemical models, o
 2. Move to the directory with the FABM-OS source code and create an isolated environment for fabmos:
     ```
     cd fabmos
-    conda env create -f environment.yml
+    conda env create -f <ENVIRONMENT_FILE>
     ```
+    Here, `<ENVIRONMENT_FILE>` must be `environment.yml` on Linux and Mac, `environment-win.yml` on Windows.
     If you experience problems, we recommend you first execute `conda update conda` to ensure your conda is up to date.
     Should this fail because of lack of permissions, we recommend you install Miniconda on [Linux](https://conda.io/projects/conda/en/stable/user-guide/install/linux.html), [Windows](https://conda.io/projects/conda/en/stable/user-guide/install/windows.html), or [Mac](https://conda.io/projects/conda/en/stable/user-guide/install/macos.html). After
     you have an up-to-date conda, retry the `conda env create ...` command.
 
-3. Build and install:
+3. Activate your new conda environment with `conda activate fabmos`, then build and install:
    ```bash
    pip install .
    ```
