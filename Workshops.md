@@ -3,7 +3,7 @@ We will work in a terminal window while installing necessary files and running t
 
 We will be editing Python scripts with model configurations. This can be done with many different editors, e.g., [Visual Studio Code](https://code.visualstudio.com/), Notepad on Windows, `vi` on Linux/Mac. We recommend using one you are already familiar with.
 
-## 1. Install TMM software
+## 1. Install the offline simulator
 
 This does *not* require administrator or root permissions.
 
