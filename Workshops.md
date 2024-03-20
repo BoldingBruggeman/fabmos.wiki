@@ -24,7 +24,7 @@ This does *not* require administrator or root permissions.
    you have an up-to-date conda, retry the `conda create ...` command.
 
    The command above install a pre-compiled version of fabmos that includes reference versions of ERSEM, ECOSMO, PISCES and MOPS, among others.
-   If you need a modified version of one of these models, or a different model altogether, you can [install from source](https://github.com/BoldingBruggeman/fabmos/wiki). 
+   If you need a modified version of one of these models, or a different model altogether, you can [install from source](https://github.com/BoldingBruggeman/fabmos/wiki#build-from-source). 
 
 ## 2. Get forcing (global transport matrices)
 
