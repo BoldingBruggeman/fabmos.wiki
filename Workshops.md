@@ -28,5 +28,5 @@ This does *not* require administrator or root permissions.
 
 ## 2. Get forcing (global transport matrices)
 
-1. Download the MITgcm 2.8° circulation: [MITgcm_2.8deg](http://kelvin.earth.ox.ac.uk/spk/Research/TMM/TransportMatrixConfigs/)
+1. Download the MITgcm 2.8° circulation (MITgcm_2.8deg) from [Samar Khatiwala](http://kelvin.earth.ox.ac.uk/spk/Research/TMM/TransportMatrixConfigs/)
 2. Extract this tar file to a directory on disk (remember where you put it; we’ll use it from a terminal later). On Windows, you may get error message such as "A required privilege is not held by the client". This can be ignored - you can skip the two affected files.
