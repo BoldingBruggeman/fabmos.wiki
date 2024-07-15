@@ -52,7 +52,7 @@ The easiest way to get started is to download one of these and adapt it to your 
    ```
    mpiexec -n 8 python <RUN_SCRIPT_FILE>
    ```
-   Here, `-n 8` specifies that 8 CPU cores are to be used. You can customize the umber of cores for the system you are running on.
+   Here, `-n 8` specifies that 8 CPU cores are to be used. You can customize the number of cores for the system you are running on.
 
 ## Anatomy of a run script
 
@@ -73,6 +73,8 @@ root = "."
 calendar = "360_day"
 
 # FABM: a single passive tracer
+# Here we provide the confgiruation inline as a Python dictionary.
+# Alternatively, FABM_CONFIG cna be the path to a FABM yaml file (e.g., fabm.yaml)
 FABM_CONFIG = dict(
     instances=dict(
         tracer=dict(
@@ -83,28 +85,35 @@ FABM_CONFIG = dict(
 ```
 
 
-The second part initializes the TMM components. Only three modules are needed - the ```domain``` as specified in ```grid.mat```, the ```Simulator``` and the output-manager.
+The second part initializes the TMM components. Only two components are needed: the domain (`domain`) and the simulator (`sim`):
 
 ```Python
-domain = fabmos.transport.tmm.create_domain(os.path.join(root, "grid.mat"))
+domain = fabmos.transport.tmm.create_domain(root)
 
 sim = fabmos.transport.tmm.Simulator(
     domain,
     calendar=calendar,
     fabm_config=FABM_CONFIG,
 )
+```
 
+The third part is sets up a single output file and adds selected variables:
+
+```Python
 out = sim.output_manager.add_netcdf_file(
     "output.nc", interval=1, interval_units=fabmos.TimeUnit.MONTHS
 )
+
+out.request("temp", "salt", "ice", "wind", *sim.fabm.default_outputs, time_average=True)
 ```
 
-The third part is the output specification and the time-integration.
-```Python
-out.request("temp", "salt", "ice", "wind", *sim.fabm.default_outputs, time_average=True)
+Finally, we start a simulation covering the year 2000 with a timestep of 12 hours:
 
-sim.start(cftime.datetime(2000, 1, 1, calendar=calendar), 12 * 3600.0, nstep_transport=1)
-while sim.time < cftime.datetime(2001, 1, 1, calendar=calendar):
+```Python
+start = cftime.datetime(2000, 1, 1, calendar=calendar)
+stop = cftime.datetime(2001, 1, 1, calendar=calendar)
+sim.start(start, timestep=12 * 3600)
+while sim.time < stop:
     sim.advance()
 sim.finish()
 ```
