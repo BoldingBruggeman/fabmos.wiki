@@ -60,21 +60,17 @@ The configuration of a setup is done in a single python script.
 
 Below an example fully configured run script is split up in its logical parts.
 
-The first part is the initialization of the Python run script - i.e. importing necessary Python modules both standard and TMM specific, setting a setup configuration folder and the associated calendar and the FABM configuration (this will in most cases be `fabm.yaml`).
+We first initialize the Python run script by importing necessary Python modules (both standard and TMM-specific) and setting the FABM configuration:
 
 ```Python
 import cftime
-import os
 
 import fabmos.transport.tmm
 import fabmos
 
-root = "."
-calendar = "360_day"
-
 # FABM: a single passive tracer
 # Here we provide the confgiruation inline as a Python dictionary.
-# Alternatively, FABM_CONFIG cna be the path to a FABM yaml file (e.g., fabm.yaml)
+# Alternatively, FABM_CONFIG can be the full path to a FABM yaml file (typically, fabm.yaml).
 FABM_CONFIG = dict(
     instances=dict(
         tracer=dict(
@@ -84,15 +80,16 @@ FABM_CONFIG = dict(
 )
 ```
 
-
-The second part initializes the TMM components. Only two components are needed: the domain (`domain`) and the simulator (`sim`):
+The next part initializes the TMM components. Only two components are needed: the domain (`domain`) and the simulator (`sim`):
 
 ```Python
-domain = fabmos.transport.tmm.create_domain(root)
+domain = fabmos.transport.tmm.create_domain(".")
 
+# NB the calendar argument has to match that of the original circulation model.
+# For options, see https://cfconventions.org/cf-conventions/cf-conventions.html#calendar
 sim = fabmos.transport.tmm.Simulator(
     domain,
-    calendar=calendar,
+    calendar="360_day",
     fabm_config=FABM_CONFIG,
 )
 ```
@@ -110,8 +107,8 @@ out.request("temp", "salt", "ice", "wind", *sim.fabm.default_outputs, time_avera
 Finally, we start a simulation covering the year 2000 with a timestep of 12 hours:
 
 ```Python
-start = cftime.datetime(2000, 1, 1, calendar=calendar)
-stop = cftime.datetime(2001, 1, 1, calendar=calendar)
+start = cftime.datetime(2000, 1, 1, calendar=sim.calendar)
+stop = cftime.datetime(2001, 1, 1, calendar=sim.calendar)
 sim.start(start, timestep=12 * 3600)
 while sim.time < stop:
     sim.advance()
