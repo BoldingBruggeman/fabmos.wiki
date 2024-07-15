@@ -3,7 +3,7 @@
 
 ### Introduction
 
-The Transport Matrix Method was developed by Samar Khatiwala and co-authors ([Khatiwala et. al (2005)](https://doi.org/10.1016/j.ocemod.2004.04.002) and [Khatiwala (2007)](https://doi.org/10.1029/2007GB002923). The objective of the method is to reduce the time-consuming advection/diffusion step inherent in coupled General Circulation Models (GCMs) with biogeochemistry, to enable longer simulations (e.g., to reach equilibrium state) and parameter estimation by running many simulations without requiring excessive computational resources.
+The Transport Matrix Method was developed by Samar Khatiwala and co-authors ([Khatiwala et. al 2005](https://doi.org/10.1016/j.ocemod.2004.04.002); [Khatiwala 2007](https://doi.org/10.1029/2007GB002923). The objective of the method is to reduce the time-consuming advection/diffusion step inherent in coupled General Circulation Models (GCMs) with biogeochemistry, to enable longer simulations (e.g., to reach equilibrium state) and parameter estimation by running many simulations without requiring excessive computational resources.
 
 The theory behind TMM is described in the above papers. The take-home message for using the method is that the advection/diffusion step in a normal coupled model can be substituted by a (sparse) matrix-vector product. The key for an efficient method is that the matrix is - very - sparse and the availability of efficient sparse matrix-vector multiplication methods. The vector contains the mapping of the 3D domain of a given state variable. Applying the matrix-vector product for each of the state variables in the biogeochemical model in sequence updates the variables to be ready for integrating the biogeochemical processes. 
 
