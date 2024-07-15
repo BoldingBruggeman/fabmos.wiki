@@ -1,7 +1,7 @@
 **WARNING: this page describes a pre-release (beta) version of TMM. Functionality, names of executables and APIs, and the arguments they take can all still change before the final public release. Furthermore, the Wiki content is still only in a rough form**
 
 
-### Introduction
+## Introduction
 
 The Transport Matrix Method was developed by Samar Khatiwala and co-authors ([Khatiwala et. al 2005](https://doi.org/10.1016/j.ocemod.2004.04.002); [Khatiwala 2007](https://doi.org/10.1029/2007GB002923). The objective of the method is to reduce the time-consuming advection/diffusion step inherent in coupled General Circulation Models (GCMs) with biogeochemistry, to enable longer simulations (e.g., to reach equilibrium state) and parameter estimation by running many simulations without requiring excessive computational resources.
 
@@ -9,11 +9,11 @@ The theory behind TMM is described in the above papers. The take-home message fo
 
 Once the TMM's have been calculated for a given GCM,  in a given spatial resolution, the GCM is not used anymore. A number of [TMM configurations](http://kelvin.earth.ox.ac.uk/spk/Research/TMM/TransportMatrixConfigs/) are available for download.
 
-## Reference implementation
+### Reference implementation
 
 A framework to use the TMM method has been developed by Khatiwala and made available via [Github](https://github.com/samarkhatiwala/tmm). This implementation of TMM is written in C and uses [PETSc](https://petsc.org) both to provide program infrastructure and efficient matrix-vector operations. Biogeochemical models are coupled to the system by writing hooks into the TMM framework. The resulting code - framework and hooks (and PETSc) are then compiled into an executable. The consequence is that for each biogeochemical model you might want to explore you'll have to create a new executable. Furthermore, coupling of different bio-geochemical models will require yet additional work as these coupled models require yet another set of hooks to be compiled with the framework to provide a new executable.
 
-## TMM in the FABM Offline Simulator
+### TMM in the FABM Offline Simulator
 
 In the EU project [OceanICU](https://ocean-icu.eu/) (Grant No.101083922) Bolding & Bruggeman has a task to couple [FABM](https://fabm.net/wiki) to TMM. FABM being designed to be configurable at runtime and not at compile time does not fit 100% into the design of Khatiwala's implementation of TMM. 
 
