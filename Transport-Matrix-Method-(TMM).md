@@ -22,16 +22,45 @@ TMM in FABM-OS is not designed to replace the original Khatiwala implementation.
 
 ## Using TMM within FABM-OS
 
-You first need the transport matrices for your circulation of choice. A number of these are available from
+1. Install FABM-OS as described [on the wiki](https://github.com/BoldingBruggeman/fabmos/wiki#installation).
+
+2. Obtain transport matrices for your circulation of choice. A number of these are available from
 [Samar Khatiwala](http://kelvin.earth.ox.ac.uk/spk/Research/TMM/TransportMatrixConfigs/). If you are starting from scratch,
 we recommend downloading the MITgcm 2.8° global configuration (`MITgcm_2.8deg`). After downloading the TMM configuration,
 extract it to a local directory.
 
-The configuration of a setup is as mentioned above done in a single python script.
+3. Configure the simulation by providing a single Python run script.
+[A number of examples of run scripts are available from the `fabmos` repository](https://github.com/BoldingBruggeman/fabmos/tree/main/examples/tmm).
+The easiest way to get started is to download one of these and adapt it to your needs. More information about each element in the run script is given [below](#anatomy-of-a-run-script). The run script can be placed anywhere on your system; one option is to put it inside your directory with the extracted transport matrix (see previous step). 
+
+4. Add your biogeochemical configuration. While the run script can include the entire biogeochemical configuration inline (e.g., [the simple tracer setup](https://github.com/BoldingBruggeman/fabmos/blob/main/examples/tmm/tracer_simple.py)), it is more common to use a standard FABM yaml file for this purpose. Typically this file is named `fabm.yaml`. This file can be placed anywhere on your system, as long as the run script is updated to explicitly point to your yaml file (`fabm_config` argument to `fabmos.transport.tmm.Simulator`). A common choice is to keep it alongside your run script.
+
+5. Run the simulation. First, open a terminal window (on Windows, open an "Anaconda prompt" form the start menu). In there, activate your FABM-OS environment with
+   ```
+   conda activate fabmos
+   ```
+   Now change to the directory with your downloaded TMM configuration, e.g.
+   ```
+   cd <DIR>/MITgcm_2.8deg
+   ```
+   Finally, execute your run script:
+   ```
+   python <RUN_SCRIPT_FILE>
+   ```
+   This starts a serial simulation, running on a single CPU core. That is a good way to verify whether your run script works as expected.
+   If this is the case, you can speed up subsequent simulations by using more CPU cores, for instance,
+   ```
+   mpiexec -n 8 python <RUN_SCRIPT_FILE>
+   ```
+   Here, `-n 8` specifies that 8 CPU cores are to be used. You can custoize the umber of cores for the system you are running on.
+
+## Anatomy of a run script
+
+The configuration of a setup is done in a single python script.
 
 Below an example fully configured run script is split up in its logical parts.
 
-The first part is the initialization of the Python run-script - i.e. importing necessary Python modules both standard and TMM specific, setting a setup configuration folder and the associated calendar and the FABM configuration (will in most cases be ```fabm.yaml```).
+The first part is the initialization of the Python run script - i.e. importing necessary Python modules both standard and TMM specific, setting a setup configuration folder and the associated calendar and the FABM configuration (this will in most cases be `fabm.yaml`).
 
 ```Python
 import cftime
@@ -80,10 +109,6 @@ while sim.time < cftime.datetime(2001, 1, 1, calendar=calendar):
 sim.finish()
 ```
 
-With this python script in place changing folder to where the download TMM configuration is un-packed e.g. ```cd /data/kb/OceanICU/MITgcm_2.8deg```the following command will run the TMM simulation on 10 processors and create a ```output.nc``` with monthly averaged state variables.
 
-```Bash
-mpiexec -np 10 python <FABMOS_DIR>/examples/tmm_tracer.py
-```
 
 
