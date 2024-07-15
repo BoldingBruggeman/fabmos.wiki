@@ -22,7 +22,7 @@ TMM in FABM-OS is not designed to replace the original Khatiwala implementation.
 
 ## Using TMM within FABM-OS
 
-1. Install FABM-OS as described [on the wiki](wiki#installation). Note that if you want to use biogeochemical models that are not included in the fabm-plus distribution, you need to [build fabmos form source](wiki#build-from-source).
+1. Install FABM-OS as described [on the wiki](#installation). Note that if you want to use biogeochemical models that are not included in the fabm-plus distribution, you need to [build fabmos form source](wiki#build-from-source).
 
 2. Obtain transport matrices for your circulation of choice. A number of these are available from
 [Samar Khatiwala](http://kelvin.earth.ox.ac.uk/spk/Research/TMM/TransportMatrixConfigs/). If you are starting from scratch,
