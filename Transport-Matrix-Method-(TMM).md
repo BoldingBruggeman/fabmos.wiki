@@ -35,11 +35,11 @@ The easiest way to get started is to download one of these and adapt it to your 
 
 4. Add your biogeochemical configuration. While the run script can include the entire biogeochemical configuration inline (e.g., [the simple tracer setup](https://github.com/BoldingBruggeman/fabmos/blob/main/examples/tmm/tracer_simple.py)), it is more common to use a standard FABM yaml file for this purpose. Typically this file is named `fabm.yaml`. This file can be placed anywhere on your system, as long as the run script is updated to explicitly point to your yaml file (the `fabm_config` argument to `fabmos.transport.tmm.Simulator`). A common choice is to keep it alongside your run script.
 
-5. Run the simulation. First, open a terminal window (on Windows, open an "Anaconda prompt" form the start menu). In there, activate your FABM-OS environment with
+5. Run the simulation. First, open a terminal window (on Windows, open an "Anaconda prompt" form the start menu). In there, activate your FABM-OS environment:
    ```
    conda activate fabmos
    ```
-   Now change to the directory with your downloaded TMM configuration, e.g.
+   Now change to the directory with your downloaded TMM configuration, for instance:
    ```
    cd <DIR>/MITgcm_2.8deg
    ```
@@ -52,7 +52,7 @@ The easiest way to get started is to download one of these and adapt it to your 
    ```
    mpiexec -n 8 python <RUN_SCRIPT_FILE>
    ```
-   Here, `-n 8` specifies that 8 CPU cores are to be used. You can custoize the umber of cores for the system you are running on.
+   Here, `-n 8` specifies that 8 CPU cores are to be used. You can customize the umber of cores for the system you are running on.
 
 ## Anatomy of a run script
 
