@@ -47,7 +47,7 @@ If you want to modify the source code of the underlying biogeochemical models, o
    ```
    git clone --recursive https://github.com/BoldingBruggeman/fabmos.git
    ```
-   This requires a [git client](https://git-scm.com/download/).
+   This requires a [git client](https://git-scm.com/download/), which can be installed with `conda install -c conda-forge git`.
 
 2. Move to the directory with the FABM-OS source code and create an isolated environment for fabmos:
     ```
