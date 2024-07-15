@@ -18,11 +18,11 @@ Instead of adjusting too many design criteria on the FABM and TMM side we decide
 
 Even with the reduced amount of computer resources being the main goal of TMM - computational speed might still be an issue. PETSc is built around [MPI](https://en.wikipedia.org/wiki/Message_Passing_Interface) and communication between processes are hidden. In our implementation, communication is explicit and done via the Python package [mpi4py](https://mpi4py.readthedocs.io/en/stable/mpi4py.html). Domain decomposition, gathering and scattering of state variables and matrices are done as part of the overall  configuration and the user only has to provide the number of processes to use via the standard ```mpiexec -np N .....``` method.
 
-TMM in FABM-OS is not designed to replace the original Khatiwala implementation. It aims to provide the most-commonly-used subset of TMM fcunctionality, in a package that is very easy to install, configure and use. Crucially, it allows [any biogeochemical model that is already in FABM](https://github.com/fabm-model/fabm/wiki/Biogeochemical-models-in-FABM) to be used with the TMM.
+TMM in FABM-OS is not designed to replace the original Khatiwala implementation. It aims to provide the most-commonly-used subset of TMM functionality, in a package that is very easy to install, configure and use. Crucially, it allows [any biogeochemical model that is already in FABM](https://github.com/fabm-model/fabm/wiki/Biogeochemical-models-in-FABM) to be used with the TMM, and it supports Windows, Mac and Linux.
 
 ## Using TMM within FABM-OS
 
-1. Install FABM-OS as described [on the wiki](..#installation). Note that if you want to use biogeochemical models that are not included in the fabm-plus distribution, you need to [build fabmos form source](..#build-from-source).
+1. Install FABM-OS as described [on the wiki](.#installation). Note that if you want to use biogeochemical models that are not included in the fabm-plus distribution, you need to [build fabmos form source](.#build-from-source).
 
 2. Obtain transport matrices for your circulation of choice. A number of these are available from
 [Samar Khatiwala](http://kelvin.earth.ox.ac.uk/spk/Research/TMM/TransportMatrixConfigs/). If you are starting from scratch,
@@ -35,7 +35,7 @@ The easiest way to get started is to download one of these and adapt it to your 
 
 4. Add your biogeochemical configuration. While the run script can include the entire biogeochemical configuration inline (e.g., [the simple tracer setup](https://github.com/BoldingBruggeman/fabmos/blob/main/examples/tmm/tracer_simple.py)), it is more common to use a standard FABM yaml file for this purpose. Typically this file is named `fabm.yaml`. This file can be placed anywhere on your system, as long as the run script is updated to explicitly point to your yaml file (the `fabm_config` argument to `fabmos.transport.tmm.Simulator`). A common choice is to keep it alongside your run script.
 
-5. Run the simulation. First, open a terminal window (on Windows, open an "Anaconda prompt" form the start menu). In there, activate your FABM-OS environment:
+5. Run the simulation. First, open a terminal window (on Windows, open an "Anaconda prompt" from the start menu). In there, activate your FABM-OS environment:
    ```
    conda activate fabmos
    ```
