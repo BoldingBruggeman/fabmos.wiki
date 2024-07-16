@@ -71,7 +71,7 @@ import fabmos.transport.tmm
 import fabmos
 
 # FABM: a single passive tracer
-# Here we provide the confgiruation inline as a Python dictionary.
+# Here we provide the configuration inline, as a Python dictionary.
 # Alternatively, FABM_CONFIG can be the full path to a FABM yaml file (typically, fabm.yaml).
 FABM_CONFIG = dict(
     instances=dict(
