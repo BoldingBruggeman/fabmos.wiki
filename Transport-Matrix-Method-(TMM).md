@@ -6,20 +6,6 @@ The theory behind TMM is described in the above papers. The take-home message fo
 
 Once the TMM's have been calculated for a given GCM,  in a given spatial resolution, the GCM is not used anymore. A number of [TMM configurations](http://kelvin.earth.ox.ac.uk/spk/Research/TMM/TransportMatrixConfigs/) are available for download.
 
-### Reference implementation
-
-A framework to use the TMM method has been developed by Khatiwala and made available via [Github](https://github.com/samarkhatiwala/tmm). This implementation of TMM is written in C and uses [PETSc](https://petsc.org) both to provide program infrastructure and efficient matrix-vector operations. Biogeochemical models are coupled to the system by writing hooks into the TMM framework. The resulting code - framework and hooks (and PETSc) are then compiled into an executable. The consequence is that for each biogeochemical model you might want to explore you'll have to create a new executable. Furthermore, coupling of different biogeochemical models will require yet additional work as these coupled models require yet another set of hooks to be compiled with the framework to provide a new executable.
-
-### TMM in the FABM Offline Simulator
-
-In the EU project [OceanICU](https://ocean-icu.eu/) (Grant No.101083922) Bolding & Bruggeman is coupling [FABM](https://fabm.net) to TMM. FABM being designed to be configurable at runtime and not at compile time does not fit 100% into the design of Khatiwala's implementation of TMM. 
-
-Instead of adjusting too many design criteria on the FABM and TMM side we decided to re-implement the concepts of TMM but in a completely new code base that only borrow the concepts from the original implementation - i.e. the basic matrix vector operations are the same but the entire infrastructure of the program is different. Among the key design criterias in the new implementation are 1) we do not target a compiled program instead the core functionality is wrapped in Python modules and configuration is done in a simple python script, 2) we don't use Petsc but - for now - go with standard Python packages like, numpy, scipy and netcdf4, 3) domain configuration and handling of the transport matrices uses the 'raw' downloadable configurations provided on the link given above. This implies that there are non intermediate steps to be done when a given setup is downloaded it is ready to use - and finally but not least 5) we use the Python interface to FABM allowing for runtime configuration of the biogeochemical model.
-
-Even with the reduced amount of computer resources being the main goal of TMM - computational speed might still be an issue. PETSc is built around [MPI](https://en.wikipedia.org/wiki/Message_Passing_Interface) and communication between processes are hidden. In our implementation, communication is explicit and done via the Python package [mpi4py](https://mpi4py.readthedocs.io/en/stable/mpi4py.html). Domain decomposition, gathering and scattering of state variables and matrices are done as part of the overall  configuration and the user only has to provide the number of processes to use via the standard ```mpiexec -np N .....``` method.
-
-TMM in FABM-OS is not designed to replace the original Khatiwala implementation. It aims to provide the most-commonly-used subset of TMM functionality, in a package that is very easy to install, configure and use. Crucially, it allows [any biogeochemical model that is already in FABM](https://github.com/fabm-model/fabm/wiki/Biogeochemical-models-in-FABM) to be used with the TMM, and it supports Windows, Mac and Linux.
-
 ## Using TMM within FABM-OS
 
 1. Install FABM-OS as described [on the wiki](.#installation). Note that if you want to use biogeochemical models that are not included in [the fabm-plus distribution](https://github.com/fabm-model/fabm-plus), you need to [build fabmos from source](.#build-from-source).
@@ -55,6 +41,20 @@ The easiest way to get started is to download one of these and adapt it to your 
    mpiexec -n 8 python <RUN_SCRIPT_FILE>
    ```
    Here, `-n 8` specifies that 8 CPU cores are to be used. You can customize the number of cores for the system you are running on.
+
+## About this TMM implementation
+
+A framework to use the TMM method has been developed by Khatiwala and made available via [Github](https://github.com/samarkhatiwala/tmm). This implementation of TMM is written in C and uses [PETSc](https://petsc.org) both to provide program infrastructure and efficient matrix-vector operations. Biogeochemical models are coupled to the system by writing hooks into the TMM framework. The resulting code - framework and hooks (and PETSc) are then compiled into an executable. The consequence is that for each biogeochemical model you might want to explore you'll have to create a new executable. Furthermore, coupling of different biogeochemical models will require yet additional work as these coupled models require yet another set of hooks to be compiled with the framework to provide a new executable.
+
+### TMM in the FABM Offline Simulator
+
+In the EU project [OceanICU](https://ocean-icu.eu/) (Grant No.101083922) Bolding & Bruggeman is coupling [FABM](https://fabm.net) to TMM. FABM being designed to be configurable at runtime and not at compile time does not fit 100% into the design of Khatiwala's implementation of TMM. 
+
+Instead of adjusting too many design criteria on the FABM and TMM side we decided to re-implement the concepts of TMM but in a completely new code base that only borrow the concepts from the original implementation - i.e. the basic matrix vector operations are the same but the entire infrastructure of the program is different. Among the key design criterias in the new implementation are 1) we do not target a compiled program instead the core functionality is wrapped in Python modules and configuration is done in a simple python script, 2) we don't use Petsc but - for now - go with standard Python packages like, numpy, scipy and netcdf4, 3) domain configuration and handling of the transport matrices uses the 'raw' downloadable configurations provided on the link given above. This implies that there are non intermediate steps to be done when a given setup is downloaded it is ready to use - and finally but not least 5) we use the Python interface to FABM allowing for runtime configuration of the biogeochemical model.
+
+Even with the reduced amount of computer resources being the main goal of TMM - computational speed might still be an issue. PETSc is built around [MPI](https://en.wikipedia.org/wiki/Message_Passing_Interface) and communication between processes are hidden. In our implementation, communication is explicit and done via the Python package [mpi4py](https://mpi4py.readthedocs.io/en/stable/mpi4py.html). Domain decomposition, gathering and scattering of state variables and matrices are done as part of the overall  configuration and the user only has to provide the number of processes to use via the standard ```mpiexec -np N .....``` method.
+
+TMM in FABM-OS is not designed to replace the original Khatiwala implementation. It aims to provide the most-commonly-used subset of TMM functionality, in a package that is very easy to install, configure and use. Crucially, it allows [any biogeochemical model that is already in FABM](https://github.com/fabm-model/fabm/wiki/Biogeochemical-models-in-FABM) to be used with the TMM, and it supports Windows, Mac and Linux.
 
 ## Anatomy of a run script
 
