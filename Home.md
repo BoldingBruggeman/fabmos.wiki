@@ -8,7 +8,7 @@ Currently FABM-OS supports the following transport engines:
 
 FABM-OS is being developed in the EU Horizons project [NECCTON](https://www.neccton.eu/). Individual transport engines may be developed by other projects, for instance, TMM is developed in the EU Horizons project [OceanICU](https://ocean-icu.eu/).
 
-## Installation
+# Installation
 
 First, ensure you have Anaconda:
    - Linux/Mac: execute `conda --version` in a terminal
@@ -18,7 +18,7 @@ If you *do not* have Anaconda, install [Miniconda](https://docs.anaconda.com/min
 
 From here on, we will be working in a terminal window. On Windows, open a terminal by choosing "Anaconda prompt" in the start menu.
 
-### With conda
+## With conda
 
 Pre-built versions of FABM-OS are available for Windows, Linux and Mac. 
 Unless you want to modify the FABM-OS source code or the underlying biogeochemical models, we recommend using such a pre-built version:
@@ -39,7 +39,7 @@ Unless you want to modify the FABM-OS source code or the underlying biogeochemic
 
 Now you are ready to run [the examples that are distributed with FABM-OS](https://github.com/BoldingBruggeman/fabmos/tree/main/examples).
 
-### Build from source
+## Build from source
 
 If you want to modify the source code of the underlying biogeochemical models, or add new ones, you need to build FABM-OS from source:
 
