@@ -31,7 +31,9 @@ extract it to a local directory.
 
 3. Configure the simulation by providing a single Python run script.
 [A number of examples of run scripts are available from the `fabmos` repository](https://github.com/BoldingBruggeman/fabmos/tree/main/examples/tmm).
-The easiest way to get started is to download one of these and adapt it to your needs. More information about each element in the run script is given [below](#anatomy-of-a-run-script). The run script can be placed anywhere on your system; one option is to put it inside your directory with the extracted transport matrix (see previous step). 
+The easiest way to get started is to download one of these and adapt it to your needs. The run script can be placed anywhere on your system; one option is to put it inside your directory with the extracted transport matrix (see previous step). 
+
+   More information about each element in the run script is given [below](#anatomy-of-a-run-script).
 
 4. Add your biogeochemical configuration. While the run script can include the entire biogeochemical configuration inline (e.g., [the simple tracer setup](https://github.com/BoldingBruggeman/fabmos/blob/main/examples/tmm/tracer_simple.py)), it is more common to use a standard FABM yaml file for this purpose. Typically this file is named `fabm.yaml`. This file can be placed anywhere on your system, as long as the run script is updated to explicitly point to your yaml file (the `fabm_config` argument to `fabmos.transport.tmm.Simulator`). A common choice is to keep it alongside your run script.
 
