@@ -17,7 +17,7 @@ extract it to a local directory.
 
 3. Configure the simulation by providing a single Python run script.
 [Several example run scripts are available from the `fabmos` repository](https://github.com/BoldingBruggeman/fabmos/tree/main/examples/tmm).
-The easiest way to get started is to download one of these and adapt it to your needs. The run script can be placed anywhere on your system; one option is to put it inside your directory with the extracted transport matrix (see previous step). 
+The easiest way to get started is to download one of these and adapt it to your needs. The run script can be placed anywhere on your system; one option is to put it inside your directory with the extracted TMM configuration (see previous step). 
 
    More information about each element in the run script is given [below](#anatomy-of-a-run-script).
 
