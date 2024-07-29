@@ -60,7 +60,7 @@ mauna_loa = pd.read_csv(
 sim.fabm.get_dependency("mole_fraction_of_carbon_dioxide_in_air").set(mauna_loa.co2.to_xarray())
 ```
 
-Note that this downloads pCO2 from the [NOAA web server](https://gml.noaa.gov/ccgg/trends/) _every time_ you execute the run script. In practice, you will likely want to download this yourself, once, and the replace the URL argument to `pd.read_csv` by a local file path.
+Note that this downloads pCO2 from the [NOAA web server](https://gml.noaa.gov/ccgg/trends/) _every time_ you execute the run script. In practice, you will likely want to download this dataset yourself, once, and the replace the URL argument to `pd.read_csv` by a local file path.
 
 ## Initial conditions
 
