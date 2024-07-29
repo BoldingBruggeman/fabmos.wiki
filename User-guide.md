@@ -2,6 +2,64 @@
 
 # Input
 
+Biogeochemical models often need additional inputs that fabmos does not provide. For instance, variables describing physicla, chemical or biological proeprties of the environment. This shows up as error messages about unfulfilled dependencies when you execute the run script. For instance:
+
+```
+INFO:FABM:UNFULFILLED DEPENDENCY: absorption_of_silt
+INFO:FABM:  This is an interior field.
+INFO:FABM:  It is needed by the following model instances:
+INFO:FABM:    light
+INFO:FABM:UNFULFILLED DEPENDENCY: bottom_stress
+INFO:FABM:  This is a horizontal field.
+INFO:FABM:  It has units Pa
+INFO:FABM:  It is needed by the following model instances:
+INFO:FABM:    R4
+INFO:FABM:    R6
+INFO:FABM:    R8
+INFO:FABM:    P1
+INFO:FABM:    P2
+INFO:FABM:    P3
+INFO:FABM:    P4
+INFO:FABM:    L2
+INFO:FABM:    erosion
+INFO:FABM:UNFULFILLED DEPENDENCY: mole_fraction_of_carbon_dioxide_in_air
+INFO:FABM:  This is a horizontal field.
+INFO:FABM:  It has units 1e-6
+INFO:FABM:  It is needed by the following model instances:
+INFO:FABM:    O3
+```
+
+Such variables must be provided manually in the run script. Typically, this is done by retrieving the dependency with `sim.fabm.get_dependency`, and then assigning it a value. For instance:
+
+```python
+sim.fabm.get_dependency("mole_fraction_of_carbon_dioxide_in_air").set(280.0)
+sim.fabm.get_dependency("absorption_of_silt").set(0.02)
+sim.fabm.get_dependency("bottom_stress").set(0.0)
+```
+
+Here, all three dependencies are set to a value that is constant in both time ad space. This is not a requirement, however. You can provide time- and/or space dependent values, for instance, values read from a NetCDF file, like this:
+
+```python
+sim.fabm.get_dependency("absorption_of_silt").set(fabmos.input.from_nc("<PATH>", "<VARNAME>"))
+```
+
+In general, the `set` method accepts any `xarray.DataArray`. For instance, to use a time-varying atmospheric pCO2, you could use:
+
+```python
+import pandas as pd
+mauna_loa = pd.read_csv(
+    "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_annmean_mlo.txt",
+    sep="\s+",
+    names=["date", "co2", "unc"],
+    index_col="date",
+    comment="#",
+    converters={"date": lambda y: cftime.datetime(int(y), 7, 1, calendar=calendar)}
+)
+sim.fabm.get_dependency("mole_fraction_of_carbon_dioxide_in_air").set(mauna_loa.co2.to_xarray())
+```
+
+Note that this downloads pCO2 from the NOAA web server _every time_ you execute the run script. In practice, you will likely want to download this yourself, once, and the replace the URL argument to `pd.read_csv` by a local file path.
+
 # Output
 
 ## What variables are available?
