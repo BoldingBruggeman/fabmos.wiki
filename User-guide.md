@@ -1,4 +1,4 @@
-**For now, this page lists answers to common quesitons. It will evolve into a real user guide in the future.**
+**For now, this page lists answers to common questions. It will evolve into a proper user guide over time.**
 
 # Input
 
