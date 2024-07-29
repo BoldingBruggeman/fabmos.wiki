@@ -33,20 +33,29 @@ For completeness: if you provide an unknown variable name to `<OUTPUTFILE>.reque
 
 # Running in parallel
 
-That number of 20 was an optimistic estimate based on my previous experience with MITgcm_2.8. The problem is that different tasks are needed to solve the model equations. Some parallelize well because each CPU core can handle them completely independently. That’s the case for the biogeochemical source terms. Others parallelize poorly because they require global information, causing each core to request data from all others in order to update the grid points it is responsible for. That quickly becomes a bottleneck, as inter-core communication is relatively slow. This applies to the transport equation in fabmos/TMM: each CPU core needs the global model state, essentially because horizontal transports allow the water columns on one core to influence those on other cores. Similarly, output to NetCDF also requires gathering data from all cores (not normally a bottleneck – but if you’d request output at very high frequency for many variables, it could be).
+You can speed up simulations by running fabmos on multiple processing cores, either on your local workstation, or on a High Performance Computing (HPC) cluster. That's done in the same way in both cases: you prefix your call to the run script with `mpiexec -n <NCORES>`, like this:
 
-As a result, the model (i.e., fabmos/TMM) does not scale linearly (“double the cores halves the runtime”). As you add more cores, the time spent on biogeochemical sources will drop quickly, but the time spent on transport not so much. In fact, at some point, the added cost for inter-core communication can actually increase runtime as you add more cores…
+```
+mpiexec -n <NCORES> python <RUN_SCRIPT>
+```
+
+Here, `<NCORES>` is the number of CPU cores you want to use.
+
+## How many cores should I use?
+
+In general, you might expect more cores to always increase performance. It is therefore tempting to assign the maximum number of cores available. However, adding more cores does not always produce the expected increase in performance. The problem is that different tasks are needed to solve the model equations. Some parallelize well because each CPU core can handle them completely independently. That’s the case for the biogeochemical source terms. Others parallelize poorly because they require global information, causing each core to request data from all others in order to update the grid points it is responsible for. That quickly becomes a bottleneck, as inter-core communication is relatively slow. This applies to the transport equation in fabmos/TMM: each CPU core needs the global model state, essentially because horizontal transports allow the water columns on one core to influence those on other cores. Similarly, output to NetCDF also requires gathering data from all cores (not normally a bottleneck – but if you’d request output at very high frequency for many variables, it could be).
+
+As a result, the model (i.e., fabmos) does not scale linearly (“double the cores halves the runtime”). As you add more cores, the time spent on biogeochemical sources will drop quickly, but the time spent on transport not so much. In fact, at some point, the added cost for inter-core communication can actually increase runtime as you add more cores…
 
 You can test this by running your run script like this:
 
 pygetm-test-scaling --plot <RUN_SCRIPT>
 
-That will perform the same simulation with different numbers of cores and plot the run times for each. Before doing this, you’ll likely want to set the simulation duration to something short (1 month – 1 year) – otherwise you’ll wait a long time for this analysis to complete. NB this is not so easy to run on a cluster – I’ve only used it locally.
+That will perform the same simulation with different numbers of cores and plot the run times for each. Before doing this, you’ll likely want to set the simulation duration to something short (1 month – 1 year) – otherwise you’ll wait a long time for this analysis to complete. NB this is not so easy to run on a cluster – we generally only use it locally.
 
-Below example output for MITgcm_2.8 and MOPS:
- 
+Typically, adding the first few cores decreases runtime noticeably, but after that gains are limited. And for high core numbers, runtime can even increase. For instance, if you allocate all cores on your workstation, background tasks will typically interfere with the simulation. They will competee with fabmos on some cores, which then holds up the entire simulation.
 
-You can see that going from 1 to 3 cores helps noticeably, but after that gains are limited. And for high core numbers (my workstation has 8) runtime increases, likely in part due to background tasks interfering. Your mileage will vary – it’ll depend on your system, MPI implementation, biogeochemical model, time steps for transport and biogeochemistry, output frequency, and more… For instance, running ERSEM on the same system shows greater benefits of adding cores, giving speed-ups of at least factor 3. That’s because ERSEM’s source terms are so much more expensive.
+Your mileage will vary – it’ll depend on your system, MPI implementation, biogeochemical model, time steps for transport and biogeochemistry, output frequency, and more… For instance, more complex biogeochemcial models typically make better use of additonal cores, as they spend comparatively more time on source terms, and less on transport.
 
 
 
