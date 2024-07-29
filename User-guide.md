@@ -2,7 +2,7 @@
 
 # Input
 
-Biogeochemical models often need additional inputs that fabmos does not provide. For instance, variables describing physicla, chemical or biological proeprties of the environment. This shows up as error messages about unfulfilled dependencies when you execute the run script. For instance:
+Biogeochemical models often need additional inputs that fabmos does not provide. For instance, variables describing physical, chemical or biological properties of the environment. This shows up as error messages about unfulfilled dependencies when you execute the run script. For instance:
 
 ```
 INFO:FABM:UNFULFILLED DEPENDENCY: absorption_of_silt
