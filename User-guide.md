@@ -1,0 +1,53 @@
+**For now, this page lists answers to common quesitons. It will evolve into a real user guide in the future.**
+
+# Input
+
+# Output
+
+## What variables are available?
+
+The best way to find out which variables can be added to output is to (temporarily) customize your run script to print a list of all available variables to screen. The following line does this for all state and diagnostic variables that your chosen biogeochemical model makes available by default:
+
+```python
+print([v.name for v in sim.fabm.default_outputs])
+```
+
+Or slightly prettier:
+
+```python
+for v in sorted(sim.fabm.default_outputs, key=lambda v: v.name):
+    print(f"{v.name}: {v.long_name} ({v.units})")
+```
+
+The following shows all available variables including internally used ones that are typically hidden from output:
+
+```python
+print(domain.fields.keys())
+```
+
+but this typically shows so many variables to become overwhelming.
+
+Either of these lines can be inserted directly after you create your `Simulation` (typically called `sim`). You may want to follow your `print` line with `sys.exit(0)` to just get the available variables and not start a simulation. You'll probably wan to run in serial for this specific purpose, i.e., with `python <RUNSCRIPT>` instead of `mpiexec -n <NCPUS> python <RUNSCRIPT>`.
+
+For completeness: if you provide an unknown variable name to `<OUTPUTFILE>.request`, it will complain and show all available variables itself as part of the error message. And you can potentially also diagnose which variables are available by running a short while saving everything, i.e., with `<OUTPUTFILE>.request(*sim.fabm.default_outputs)`
+
+# Running in parallel
+
+That number of 20 was an optimistic estimate based on my previous experience with MITgcm_2.8. The problem is that different tasks are needed to solve the model equations. Some parallelize well because each CPU core can handle them completely independently. That’s the case for the biogeochemical source terms. Others parallelize poorly because they require global information, causing each core to request data from all others in order to update the grid points it is responsible for. That quickly becomes a bottleneck, as inter-core communication is relatively slow. This applies to the transport equation in fabmos/TMM: each CPU core needs the global model state, essentially because horizontal transports allow the water columns on one core to influence those on other cores. Similarly, output to NetCDF also requires gathering data from all cores (not normally a bottleneck – but if you’d request output at very high frequency for many variables, it could be).
+
+As a result, the model (i.e., fabmos/TMM) does not scale linearly (“double the cores halves the runtime”). As you add more cores, the time spent on biogeochemical sources will drop quickly, but the time spent on transport not so much. In fact, at some point, the added cost for inter-core communication can actually increase runtime as you add more cores…
+
+You can test this by running your run script like this:
+
+pygetm-test-scaling --plot <RUN_SCRIPT>
+
+That will perform the same simulation with different numbers of cores and plot the run times for each. Before doing this, you’ll likely want to set the simulation duration to something short (1 month – 1 year) – otherwise you’ll wait a long time for this analysis to complete. NB this is not so easy to run on a cluster – I’ve only used it locally.
+
+Below example output for MITgcm_2.8 and MOPS:
+ 
+
+You can see that going from 1 to 3 cores helps noticeably, but after that gains are limited. And for high core numbers (my workstation has 8) runtime increases, likely in part due to background tasks interfering. Your mileage will vary – it’ll depend on your system, MPI implementation, biogeochemical model, time steps for transport and biogeochemistry, output frequency, and more… For instance, running ERSEM on the same system shows greater benefits of adding cores, giving speed-ups of at least factor 3. That’s because ERSEM’s source terms are so much more expensive.
+
+
+
+
