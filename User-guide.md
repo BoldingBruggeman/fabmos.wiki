@@ -72,9 +72,9 @@ sim["VARIABLE_NAME"].set(fabmos.input.from_nc("<NETCDF_FILE>", "<NETCDF_VARNAME>
 
 It is worth noting that fabmos has functionality built in to access some datasets that commonly used for model initialization:
 
-1. World Ocean Atlas (WOA). To download this, use `python -m fabmos.input.woa <VARID>`, where `<VARID>` is one of `t` (temperature), `s` (salinity), `n` (nitrate), `p` (phosphate), `i` (silicate), `o` (oxygen). This will download the WOA data for the chosen variable and save it to a new NetCDF file named `<VARID>.nc`. To see all supported options, use `python -m fabmos.input.woa -h`.
+1. [World Ocean Atlas (WOA)](https://www.ncei.noaa.gov/products/world-ocean-atlas). To download this, use `python -m fabmos.input.woa <VARID>`, where `<VARID>` is one of `t` (temperature), `s` (salinity), `n` (nitrate), `p` (phosphate), `i` (silicate), `o` (oxygen). This will download the WOA data for the chosen variable and save it to a new NetCDF file named `<VARID>.nc`. To see all supported options, use `python -m fabmos.input.woa -h`.
    You can use the downloaded dataset as usual, for instance: `sim["N1_p"].set(fabmos.input.from_nc("p.nc", "p"))`
-2. GLODAP. To download the this, use `python -m fabmos.input.glodap`. This will download the [mapped GLODAP data product](https://glodap.info/index.php/mapped-data-product/), and save it in a new NetCDF file named `glodap.nc`. To see all supported options, use `python -m fabmos.input.glodap -h`.
+2. [Global Ocean Data Analysis Project (GLODAP)](https://glodap.info). To download the this, use `python -m fabmos.input.glodap`. This will download the [mapped GLODAP data product](https://glodap.info/index.php/mapped-data-product/), and save it in a new NetCDF file named `glodap.nc`. To see all supported options, use `python -m fabmos.input.glodap -h`.
 
 # Output
 
