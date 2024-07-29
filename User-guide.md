@@ -74,7 +74,13 @@ It is worth noting that fabmos has functionality built in to access some dataset
 
 1. [World Ocean Atlas (WOA)](https://www.ncei.noaa.gov/products/world-ocean-atlas). To download this, use `python -m fabmos.input.woa <VARID>`, where `<VARID>` is one of `t` (temperature), `s` (salinity), `n` (nitrate), `p` (phosphate), `i` (silicate), `o` (oxygen). This will download the WOA data for the chosen variable and save it to a new NetCDF file named `<VARID>.nc`. To see all supported options, use `python -m fabmos.input.woa -h`.
    You can use the downloaded dataset as usual, for instance: `sim["N1_p"].set(fabmos.input.from_nc("p.nc", "p"))`
-2. [Global Ocean Data Analysis Project (GLODAP)](https://glodap.info). To download the this, use `python -m fabmos.input.glodap`. This will download the [mapped GLODAP data product](https://glodap.info/index.php/mapped-data-product/), and save it in a new NetCDF file named `glodap.nc`. To see all supported options, use `python -m fabmos.input.glodap -h`.
+2. [Global Ocean Data Analysis Project (GLODAP)](https://glodap.info). To download the this, use `python -m fabmos.input.glodap`. This will download the [mapped GLODAP data product](https://glodap.info/index.php/mapped-data-product/) and save it in a new NetCDF file named `glodap.nc`. To see all supported options, use `python -m fabmos.input.glodap -h`.
+   You can use the downloaded dataset as usual, for instance: `sim["N1_p"].set(fabmos.input.from_nc("glodap.nc", "PO4"))`. Note that GLODAP provides nutrients as moles per kg seawater, whereas FABM models typically need moles per volume. The former can be converted into the latter by multiplying wiht seawater density. To make this conversion easier, the `fabmos.input.glodap` download tool calculates density and adds it to the NetCDF file. You can use the combine the original nutrient and density values like this:
+   ```
+   density = fabmos.input.from_nc("glodap.nc", "density")
+   sim["N1_p"].set(fabmos.input.from_nc("glodap.nc", "PO4") * density)
+   ```
+   Note that the final unit of the provided phosphate values here is micromol kg-1 * kg m-3 = micromol m-3. This will not be appropriate for all biogeochemical models. For instance, a model that needs mmol m-3 as units for phosphate would use `sim["N1_p"].set(fabmos.input.from_nc("glodap.nc", "PO4") * density * 0.001)`, and a model that needs mol m-3 would use `sim["N1_p"].set(fabmos.input.from_nc("glodap.nc", "PO4") * density * 1e-9)`.
 
 # Output
 
