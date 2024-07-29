@@ -37,7 +37,7 @@ sim.fabm.get_dependency("absorption_of_silt").set(0.02)
 sim.fabm.get_dependency("bottom_stress").set(0.0)
 ```
 
-Here, all three dependencies are set to a value that is constant in both time ad space. This is not a requirement, however. You can provide time- and/or space dependent values, for instance, values read from a NetCDF file, like this:
+Here, all three dependencies are set to a value that is constant in both time and space. This is not a requirement, however. You can provide time- and/or space dependent values, for instance, by reading values from a NetCDF file like this:
 
 ```python
 sim.fabm.get_dependency("absorption_of_silt").set(fabmos.input.from_nc("<PATH>", "<VARNAME>"))
