@@ -55,7 +55,7 @@ pygetm-test-scaling --plot <RUN_SCRIPT>
 
 That will perform the same simulation with different numbers of cores and plot the run times for each. Before doing this, you’ll likely want to set the simulation duration to something short (1 month – 1 year) – otherwise you’ll wait a long time for this analysis to complete. NB this is not so easy to run on a cluster – we generally only use it locally.
 
-Typically, adding the first few cores decreases runtime noticeably, but after that gains are limited. And for high core numbers, runtime can even increase. For instance, if you allocate all cores on your workstation, background tasks will typically interfere with the simulation. They will competee with fabmos on some cores, which then holds up the entire simulation.
+Typically, adding the first few cores decreases runtime noticeably, but after that gains are limited. And for high core numbers, runtime can even increase. For instance, if you allocate all cores on your workstation, background tasks will typically interfere with the simulation. These tasks will compete with fabmos on some cores, which then holds up the entire simulation.
 
 Your mileage will vary – it’ll depend on your system, MPI implementation, biogeochemical model, time steps for transport and biogeochemistry, output frequency, and more… For instance, more complex biogeochemcial models typically make better use of additonal cores, as they spend comparatively more time on source terms, and less on transport.
 
