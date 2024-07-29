@@ -64,7 +64,7 @@ Note that this downloads pCO2 from the [NOAA web server](https://gml.noaa.gov/cc
 
 ## Initial conditions
 
-By default, state variables in the biogeochemical model are initialized to the space-independent value set in your FABM configuration (typically, `fabm.yaml`). In many cases, you will want to replace this with more realsitic, space-dependent values. This can be done in a way that is very similar to the treatment of dependencies (previous section). For instance, to read initial values from a NetCDF file:
+By default, state variables in the biogeochemical model are initialized to the space-independent value set in your FABM configuration (typically, `fabm.yaml`). In many cases, you will want to replace this with more realistic, space-dependent values. This can be done in a way that is very similar to the treatment of dependencies (previous section). For instance, to read initial values from a NetCDF file:
 
 ```python
 sim["VARIABLE_NAME"].set(fabmos.input.from_nc("<NETCDF_FILE>", "<NETCDF_VARNAME>"))
