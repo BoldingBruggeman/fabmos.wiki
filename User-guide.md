@@ -2,6 +2,8 @@
 
 # Input
 
+## Dependencies
+
 Biogeochemical models often need additional inputs that fabmos does not provide. For instance, variables describing physical, chemical or biological properties of the environment. This shows up as error messages about unfulfilled dependencies when you execute the run script. For instance:
 
 ```
@@ -40,7 +42,7 @@ sim.fabm.get_dependency("bottom_stress").set(0.0)
 Here, all three dependencies are set to a value that is constant in both time and space. This is not a requirement, however. You can provide time- and/or space dependent values, for instance, by reading values from a NetCDF file like this:
 
 ```python
-sim.fabm.get_dependency("absorption_of_silt").set(fabmos.input.from_nc("<PATH>", "<VARNAME>"))
+sim.fabm.get_dependency("absorption_of_silt").set(fabmos.input.from_nc("<NETCDF_FILE>", "<NETCDF_VARNAME>"))
 ```
 
 In general, the `set` method accepts any `xarray.DataArray`. For instance, to use a time-varying atmospheric pCO2, you could use:
@@ -59,6 +61,20 @@ sim.fabm.get_dependency("mole_fraction_of_carbon_dioxide_in_air").set(mauna_loa.
 ```
 
 Note that this downloads pCO2 from the NOAA web server _every time_ you execute the run script. In practice, you will likely want to download this yourself, once, and the replace the URL argument to `pd.read_csv` by a local file path.
+
+## Initial conditions
+
+By default, state variables in the biogeochemical model are initialized to the space-independent value set in your FABM configuration (typically, `fabm.yaml`). In many cases, you will want to replace this with more realsitic, space-dependent values. This can be done in a way that is very similar to the treatment of dependencies (previous section). For instance, to read initial values from a NetCDF file:
+
+```python
+sim["VARIABLE_NAME"].set(fabmos.input.from_nc("<NETCDF_FILE>", "<NETCDF_VARNAME>"))
+```
+
+It is worth noting that fabmos has functionality built in to access some datasets that commonly used for model initialization:
+
+1. World Ocean Atlas (WOA). To download this, use `python -m fabmos.input.woa <VARID>`, where `<VARID>` is one of `t` (temperature), `s` (salinity), `n` (nitrate), `p` (phosphate), `i` (silicate), `o` (oxygen). This will download the WOA data for the chosen variable and save it to a new NetCDF file named `<VARID>.nc`. To see all supported options, use `python -m fabmos.input.woa -h`.
+   You can use the downloaded dataset as usual, for instance: `sim["N1_p"].set(fabmos.input.from_nc("p.nc", "p"))`
+2. GLODAP. To download the this, use `python -m fabmos.input.glodap`. This will download the [mapped GLODAP data product](https://glodap.info/index.php/mapped-data-product/), and save it in a new NetCDF file named `glodap.nc`. To see all supported options, use `python -m fabmos.input.glodap -h`.
 
 # Output
 
