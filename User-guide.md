@@ -35,7 +35,7 @@ For completeness: if you provide an unknown variable name to `<OUTPUTFILE>.reque
 
 You can speed up simulations by running fabmos on multiple processing cores, either on your local workstation, or on a High Performance Computing (HPC) cluster. That's done in the same way in both cases: you prefix your call to the run script with `mpiexec -n <NCORES>`, like this:
 
-```
+```bash
 mpiexec -n <NCORES> python <RUN_SCRIPT>
 ```
 
@@ -49,7 +49,9 @@ As a result, the model (i.e., fabmos) does not scale linearly (“double the cor
 
 You can test this by running your run script like this:
 
+```bash
 pygetm-test-scaling --plot <RUN_SCRIPT>
+```
 
 That will perform the same simulation with different numbers of cores and plot the run times for each. Before doing this, you’ll likely want to set the simulation duration to something short (1 month – 1 year) – otherwise you’ll wait a long time for this analysis to complete. NB this is not so easy to run on a cluster – we generally only use it locally.
 
