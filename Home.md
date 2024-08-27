@@ -90,6 +90,7 @@ To upgrade to the latest version of FABM-OS at any later time:
 cd <FABMOSDIR>
 git pull --recurse-submodules
 conda env update -f <ENVIRONMENT_FILE>
+conda activate fabmos
 pip install .
 ```
 
