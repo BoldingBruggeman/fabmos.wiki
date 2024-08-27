@@ -113,6 +113,42 @@ Either of these lines can be inserted directly after you create your `Simulation
 
 For completeness: if you provide an unknown variable name to `<OUTPUTFILE>.request`, it will complain and show all available variables itself as part of the error message. And you can potentially also diagnose which variables are available by running a short while saving everything, i.e., with `<OUTPUTFILE>.request(*sim.fabm.default_outputs)`
 
+# Restart files
+
+Restart files are used to store the entire model state produced by one simulation and then use that exact same state as starting point for another simulation. Creating a restart file is very simialr to creating a regular NetCDF output file:
+
+```python
+out = sim.output_manager.add_restart("res.nc")
+```
+
+Here, the restart file is named "res.nc". By default, the call to `add_restart`:
+* adds all variables that are part of the model state
+* configures the restart file to be written at the very en of the simulation
+This is suffciwnt for most purposes. You can however add any additonal variables you like by calling `out.request`, just as you would for normal output files. You can also write the model state multiple times over the course of the simulation by explicitly settings the output interval:
+
+```python
+out = sim.output_manager.add_restart("res.nc",
+    interval=1,
+    interval_units=fabmos.TimeUnit.YEARS,
+)
+```
+
+This allows you to perform a multi-annual simulation while writing the model state at the end of every year.
+You can then start a new simulation from any year that you previosuly simulated.
+
+To use restart file to initilaize a new simulation, you call the following just before `sim.start`:
+
+```python
+out = sim.load_restart("res.nc")
+```
+
+Be default, this load the final state stored in the restart file. If the restrat file contains multiple time points and you want to strat from an earlier one, you do this by explciitly specifying the time you want to load the state for. For instance:
+
+```python
+out = sim.load_restart("res.nc", time=cftime.datetime(2005, 1, 1))
+```
+
+
 # Running in parallel
 
 You can speed up simulations by running fabmos on multiple processing cores, either on your local workstation, or on a High Performance Computing (HPC) cluster. That's done in the same way in both cases: you prefix your call to the run script with `mpiexec -n <NCORES>`, like this:
