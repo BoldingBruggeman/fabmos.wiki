@@ -39,6 +39,12 @@ Unless you want to modify the FABM-OS source code or the underlying biogeochemic
 
 Now you are ready to run [the examples that are distributed with FABM-OS](https://github.com/BoldingBruggeman/fabmos/tree/main/examples).
 
+To upgrade to the latest version of FABM-OS at any later time:
+
+```
+conda update -n fabmos -c conda-forge -c bolding-bruggeman fabmos
+```
+
 ## Build from source
 
 If you want to modify the source code of the underlying biogeochemical models, or add new ones, you need to build FABM-OS from source:
@@ -77,5 +83,14 @@ If you want to modify the source code of the underlying biogeochemical models, o
 
 The source code for biogeochemical models can be found in `<FABMOSDIR>/extern/fabm/src/models` and `<FABMOSDIR>/extern/fabm/extern`.
 If you make changes there, you will need to repeat step 3 above.
+
+To upgrade to the latest version of FABM-OS at any later time:
+
+```
+cd <FABMOSDIR>
+git pull --recurse-submodules
+conda env update -f <ENVIRONMENT_FILE>
+pip install .
+```
 
 To setup a FABM-OS development environment please [go here](wiki/For-developers).
