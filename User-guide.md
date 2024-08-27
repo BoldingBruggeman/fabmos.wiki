@@ -115,7 +115,7 @@ For completeness: if you provide an unknown variable name to `<OUTPUTFILE>.reque
 
 # Restart files
 
-Restart files are used to store the entire model state produced by one simulation and then use that exact same state as starting point for another simulation. Creating a restart file is very simialr to creating a regular NetCDF output file:
+Restart files are used to store the entire model state produced by one simulation and then use that exact same state as starting point for another simulation. Creating a restart file is very similar to creating a regular NetCDF output file:
 
 ```python
 out = sim.output_manager.add_restart("res.nc")
@@ -125,7 +125,7 @@ Here, the restart file is named "res.nc". By default, the call to `add_restart`:
 * adds all variables that are part of the model state
 * configures the restart file to be written at the very end of the simulation
 
-This is sufficient for most purposes. However, you can add any additonal variables you like by calling `out.request`, just as you would for normal output files. You could for instance do this to add key diagnostics that you consider to paricularly informative.  You can also write the model state multiple times over the course of the simulation by explicitly settings the output interval:
+This is sufficient for most purposes. However, you can add any additional variables you like by calling `out.request`, just as you would for normal output files. You could use this to add key diagnostics that you consider to paricularly informative. You can also write the model state multiple times over the course of the simulation by explicitly setting the output interval:
 
 ```python
 out = sim.output_manager.add_restart("res.nc",
@@ -135,15 +135,15 @@ out = sim.output_manager.add_restart("res.nc",
 ```
 
 This allows you to perform a multi-annual simulation while writing the model state at the end of every year.
-You can then start a new simulation from any year that you previosuly simulated.
+You can then start a new simulation from any of previously simulated years.
 
-To use restart file to initilaize a new simulation, you call the following just before `sim.start`:
+To use restart file to initialize a new simulation, call the following just before `sim.start`:
 
 ```python
 out = sim.load_restart("res.nc")
 ```
 
-Be default, this load the final state stored in the restart file. If the restrat file contains multiple time points and you want to strat from an earlier one, you do this by explciitly specifying the time you want to load the state for. For instance:
+By default, this loads the final state stored in the restart file. If the restart file contains multiple time points and you want to start from an earlier one, you do this by explicitly specifying the time you want to load the state for. For instance:
 
 ```python
 out = sim.load_restart("res.nc", time=cftime.datetime(2005, 1, 1))
