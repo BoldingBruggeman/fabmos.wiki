@@ -82,7 +82,7 @@ It is worth noting that fabmos has functionality built in to access some dataset
    density = fabmos.input.from_nc("glodap.nc", "density")
    sim["N1_p"].set(fabmos.input.from_nc("glodap.nc", "PO4") * density)
    ```
-   Note that the final unit of the provided phosphate values here is micromol kg-1 * kg m-3 = micromol m-3. This will not be appropriate for all biogeochemical models. For instance, a model that needs mmol m-3 as units for phosphate would use `sim["N1_p"].set(fabmos.input.from_nc("glodap.nc", "PO4") * density * 0.001)`, and a model that needs mol m-3 would use `sim["N1_p"].set(fabmos.input.from_nc("glodap.nc", "PO4") * density * 1e-9)`.
+   Note that the final unit of the provided phosphate values here is micromol kg-1 * kg m-3 = micromol m-3. This will not be appropriate for all biogeochemical models. For instance, a model that needs mmol m-3 as units for phosphate would use `sim["N1_p"].set(fabmos.input.from_nc("glodap.nc", "PO4") * density * 0.001)`, and a model that needs mol L-1 would use `sim["N1_p"].set(fabmos.input.from_nc("glodap.nc", "PO4") * density * 1e-9)`.
 
 # Output
 
