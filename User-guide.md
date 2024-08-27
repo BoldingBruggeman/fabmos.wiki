@@ -125,7 +125,7 @@ Here, the restart file is named "res.nc". By default, the call to `add_restart`:
 * adds all variables that are part of the model state
 * configures the restart file to be written at the very end of the simulation
 
-This is sufficient for most purposes. However, you can add any additional variables you like by calling `out.request`, just as you would for normal output files. You could use this to add key diagnostics that you consider to paricularly informative. You can also write the model state multiple times over the course of the simulation by explicitly setting the output interval:
+This is sufficient for most purposes. However, you can add any additional variables you like by calling `out.request`, just as you would for normal output files. You could use this to add key diagnostics that you consider to particularly informative. You can also save the model state multiple times over the course of the simulation by explicitly setting the output interval:
 
 ```python
 out = sim.output_manager.add_restart("res.nc",
