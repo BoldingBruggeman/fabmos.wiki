@@ -45,6 +45,16 @@ Here, all three dependencies are set to a value that is constant in both time an
 sim.fabm.get_dependency("absorption_of_silt").set(fabmos.input.from_nc("<NETCDF_FILE>", "<NETCDF_VARNAME>"))
 ```
 
+The result of `fabmos.input.from_nc` is a `xarray.DataArray` that supports lazy arithmetic operations. That allows you to perform simple transformations of NetCDF values. For instance, to scale with a factor 1000 and then add an offset of 10, you could use:
+
+```python
+sim.fabm.get_dependency("absorption_of_silt").set(fabmos.input.from_nc("<NETCDF_FILE>", "<NETCDF_VARNAME>") * 1000 + 10.0)
+```
+
+These arithmetic operations are performed lazily: only when and where fabmos actually needs the data. This is very efficient and des not require all data from the NetCDF variable to be read into memory at once.
+
+If you want to provide time-varying climatologies, e.g., representative values for each month, you need to ensure that the input variable describes a single year. You can then use that variable throughout a multi-annual simulation by calling `set` with the additional argument `climatology=True`. This works provided the input variable has a valid time coordinate. It is not uncommon to find climatologies in NetCDF files that use an invalid (deprecated) convention to store the time coordinate, involving reference year 0000. This causes error messages such as "Failed to decode variable 'TIMEVAR': unable to decode time units 'hour since 0000-01-01 00:00:00'". To work around this, you need to call `fabmos.input.from_nc` with extra argument `decode_times=False` and then provide your own time coordinate with something like airp.coords["TIMEVAR"] = [cftime.datetime(2000, month, 16) for month in range(1, 13)]`.
+
 In general, the `set` method accepts any `xarray.DataArray`. For instance, to use a time-varying atmospheric pCO2, you could use:
 
 ```python
