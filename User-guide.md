@@ -42,13 +42,17 @@ sim.fabm.get_dependency("bottom_stress").set(0.0)
 Here, all three dependencies are set to a value that is constant in both time and space. This is not a requirement, however. You can provide time- and/or space dependent values, for instance, by reading values from a NetCDF file like this:
 
 ```python
-sim.fabm.get_dependency("absorption_of_silt").set(fabmos.input.from_nc("<NETCDF_FILE>", "<NETCDF_VARNAME>"))
+sim.fabm.get_dependency("absorption_of_silt").set(
+  fabmos.input.from_nc("<NETCDF_FILE>", "<NETCDF_VARNAME>")
+)
 ```
 
 The result of `fabmos.input.from_nc` is a `xarray.DataArray` that supports lazy arithmetic operations. That allows you to perform simple transformations of NetCDF values. For instance, to scale with a factor 1000 and then add an offset of 10, you could use:
 
 ```python
-sim.fabm.get_dependency("absorption_of_silt").set(fabmos.input.from_nc("<NETCDF_FILE>", "<NETCDF_VARNAME>") * 1000 + 10.0)
+sim.fabm.get_dependency("absorption_of_silt").set(
+  fabmos.input.from_nc("<NETCDF_FILE>", "<NETCDF_VARNAME>") * 1000 + 10.0
+)
 ```
 
 These arithmetic operations are performed lazily: only when and where fabmos actually needs the data. This is very efficient and des not require all data from the NetCDF variable to be read into memory at once.
