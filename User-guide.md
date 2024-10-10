@@ -135,7 +135,9 @@ Restart files are used to store the entire model state produced by one simulatio
 out = sim.output_manager.add_restart("res.nc")
 ```
 
-Here, the restart file is named "res.nc". By default, the call to `add_restart`:
+Here, the restart file is named "res.nc". The line above can be added anywhere after the simulator (`sim`) is created and before the simulation is started with `sim.start(...)`.
+
+By default, the call to `add_restart`:
 * adds all variables that are part of the model state
 * configures the restart file to be written at the very end of the simulation
 
