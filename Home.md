@@ -95,3 +95,7 @@ pip install .
 ```
 
 To setup a FABM-OS development environment please [go here](wiki/For-developers).
+
+# Test cases
+
+A set of standard tets cases is provided in [the fabmos-cases repository](/BoldingBruggeman/fabmos-cases).
