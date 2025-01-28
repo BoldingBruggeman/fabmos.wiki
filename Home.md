@@ -72,7 +72,7 @@ If you want to modify the source code of the underlying biogeochemical models, o
    pip install .
    ```
    If you want to see the progress of the build process in more detail, add `-v`.
-   This allows you to see which compiler was used, among others (provided you do not have an existing `build` directory)
+   This allows you to see which compiler was used, among others (provided you do not have an existing `build` directory).
 
    Before running `pip install`, you can customize the options used to build the underlying FABM library by providing a file named `setup.cfg` in `<FABMOSDIR>`. For instance, to include a new collection of biogeochemical models under institute name "ihamocc", the contents of this file would read:
    ```
