@@ -83,7 +83,7 @@ If you want to modify the source code of the underlying biogeochemical models, o
    Other options you can add to `setup.cfg` are:
    * `debug=1` to build in debug mode
    * `force=1` to empty the build directory before every build
-   * `compiler=<COMPILER_EXE>` to specify which Fortran compiler should be used
+   * `compiler=<COMPILER_EXECUTABLE>` to specify which Fortran compiler should be used
 
 The source code for biogeochemical models can be found in `<FABMOSDIR>/extern/fabm/src/models` and `<FABMOSDIR>/extern/fabm/extern`.
 If you make changes there, you will need to repeat step 3 above.
