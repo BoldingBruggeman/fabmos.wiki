@@ -4,7 +4,7 @@ FABM-OS is a Python package for simulation of aquatic biogeochemistry, built on 
 
 Currently FABM-OS supports the following transport engines:
 
-* `gotm`: a network of connected water columns
+* `gotm`: a collection of water columns, optionally connected in a network
 * `tmm`: the [Transport Matrix Method (TMM)](Transport-Matrix-Method-(TMM))
 * `null`: no transport
 
