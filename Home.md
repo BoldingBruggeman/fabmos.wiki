@@ -4,7 +4,9 @@ FABM-OS is a Python package for simulation of aquatic biogeochemistry, built on 
 
 Currently FABM-OS supports the following transport engines:
 
-* the [Transport Matrix Method (TMM)](Transport-Matrix-Method-(TMM))
+* `gotm`: a netwrok of water columns
+* `tmm`: the [Transport Matrix Method (TMM)](Transport-Matrix-Method-(TMM))
+* `null`: no transport
 
 FABM-OS is being developed in the EU Horizons project [NECCTON](https://www.neccton.eu/). Individual transport engines may be developed by other projects, for instance, TMM is developed in the EU Horizons project [OceanICU](https://ocean-icu.eu/).
 
@@ -39,10 +41,10 @@ Unless you want to modify the FABM-OS source code or the underlying biogeochemic
 
 Now you are ready to run [the examples that are distributed with FABM-OS](https://github.com/BoldingBruggeman/fabmos/tree/main/examples).
 
-To upgrade to the latest version of FABM-OS at any later time:
+To upgrade to the latest version of fabmos at any later time:
 
 ```
-conda update -n fabmos -c conda-forge -c bolding-bruggeman fabmos
+conda update -n fabmos -c conda-forge fabmos
 ```
 
 ## Build from source
