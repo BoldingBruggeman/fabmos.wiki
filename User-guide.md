@@ -139,7 +139,7 @@ but this typically shows so many variables to become overwhelming.
 
 Either of these lines can be inserted directly after you create your `Simulation` (typically called `sim`). You may want to follow your `print` line with `sys.exit(0)` to just get the available variables and not start a simulation. You'll probably wan to run in serial for this specific purpose, i.e., with `python <RUNSCRIPT>` instead of `mpiexec -n <NCPUS> python <RUNSCRIPT>`.
 
-For completeness: if you provide an unknown variable name to `<OUTPUTFILE>.request`, it will complain and show all available variables itself as part of the error message. And you can potentially also diagnose which variables are available by running a short while saving everything, i.e., with `<OUTPUTFILE>.request(*sim.fabm.default_outputs)`
+For completeness: if you provide an unknown variable name to `<OUTPUTFILE>.request`, it will complain and show all available variables itself as part of the error message. And you can potentially also diagnose which variables are available by running a short period while saving everything, i.e., with `<OUTPUTFILE>.request(*sim.fabm.default_outputs)`
 
 # Restart files
 
