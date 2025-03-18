@@ -132,7 +132,7 @@ for v in sorted(sim.fabm.default_outputs, key=lambda v: v.name):
 The following shows all available variables including internally used ones that are typically hidden from output:
 
 ```python
-print(domain.fields.keys())
+print(sim.output_manager.fields.keys())
 ```
 
 but this typically shows so many variables to become overwhelming.
