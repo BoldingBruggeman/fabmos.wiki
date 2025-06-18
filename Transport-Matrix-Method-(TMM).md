@@ -11,7 +11,7 @@ Once the TMM's have been calculated for a given GCM,  in a given spatial resolut
 1. Install FABM-OS as described [on the wiki](.#installation). Note that if you want to use biogeochemical models that are not included in [the fabm-plus distribution](https://github.com/fabm-model/fabm-plus), you need to [build fabmos from source](.#build-from-source).
 
 2. Obtain transport matrices for your circulation of choice. A number of these are available from
-[Samar Khatiwala](http://kelvin.earth.ox.ac.uk/spk/Research/TMM/TransportMatrixConfigs/). If you are starting from scratch,
+[Samar Khatiwala](https://sites.google.com/view/samarkhatiwala-research-tmm). If you are starting from scratch,
 we recommend downloading the MITgcm 2.8° global configuration (`MITgcm_2.8deg`). After downloading the TMM configuration,
 extract it to a local directory.
 
