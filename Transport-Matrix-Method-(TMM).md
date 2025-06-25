@@ -4,7 +4,7 @@ The Transport Matrix Method was developed by Samar Khatiwala and co-authors ([Kh
 
 The theory behind TMM is described in the above papers. The take-home message for using the method is that the advection/diffusion step in a normal coupled model can be substituted by a (sparse) matrix-vector product. The key here is that the matrix is - very - sparse, allowing the product to be calculated efficiently with sparse matrix-vector multiplication methods. The vector contains the mapping of the 3D domain of a given state variable. Applying the matrix-vector product for each of the state variables in the biogeochemical model in sequence updates the variables to be ready for integrating the biogeochemical processes. 
 
-Once the TMM's have been calculated for a given GCM,  in a given spatial resolution, the GCM is not used anymore. A number of [TMM configurations](http://kelvin.earth.ox.ac.uk/spk/Research/TMM/TransportMatrixConfigs/) are available for download.
+Once the TMM's have been calculated for a given GCM,  in a given spatial resolution, the GCM is not used anymore. A number of [TMM configurations](https://sites.google.com/view/samarkhatiwala-research-tmm) are available for download.
 
 ## Using TMM within FABM-OS
 
