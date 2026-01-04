@@ -81,7 +81,7 @@ If you want to modify the source code of the underlying biogeochemical models, o
    cmake_opts=-DFABM_EXTRA_INSTITUTES=ihamocc -DFABM_IHAMOCC_BASE=<IHAMOCC_DIR>
    ```
    
-   Other options you can add to `setup.cfg` are:
+   Other options you can add to the `[build_ext]` section of `setup.cfg` include:
    * `debug=1` to build in debug mode
    * `force=1` to empty the build directory before every build
    * `compiler=<COMPILER_EXECUTABLE>` to specify which Fortran compiler should be used
